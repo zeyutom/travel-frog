@@ -1,0 +1,524 @@
+:root {
+  --bg: #f3f6ec;
+  --bg-card: #ffffff;
+  --ink: #2f3e2a;
+  --ink-soft: #6b7a5e;
+  --accent: #7cae5f;
+  --accent-dark: #4f8a3f;
+  --gold: #e5b748;
+  --shadow: 0 4px 14px rgba(47, 62, 42, 0.08);
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  height: 100%;
+  overflow: hidden;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 480px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #e7f2d8 0%, #f3f6ec 60%);
+  position: relative;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(47,62,42,0.06);
+}
+.title { font-weight: 700; font-size: 18px; }
+.stats { display: flex; gap: 10px; }
+.stat { background: #fff; padding: 4px 10px; border-radius: 20px; font-size: 14px; box-shadow: var(--shadow); }
+.stat b { color: var(--accent-dark); }
+
+.scene {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.scene-home, .scene-away {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+}
+
+.frog {
+  font-size: 96px;
+  line-height: 1;
+  animation: bob 3s ease-in-out infinite;
+  filter: drop-shadow(0 6px 6px rgba(0,0,0,0.08));
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+.scene .subtitle {
+  color: var(--ink-soft);
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.scene-away .frog { font-size: 64px; opacity: 0.6; }
+
+.countdown {
+  margin-top: 14px;
+  padding: 6px 14px;
+  background: #fff;
+  border-radius: 20px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  box-shadow: var(--shadow);
+}
+
+.cloverField {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 18px;
+  max-width: 260px;
+}
+.cloverSpot {
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.cloverSpot.empty { opacity: 0.3; }
+.cloverSpot:active { transform: scale(0.9); }
+
+.tabs {
+  display: flex;
+  background: #fff;
+  border-top: 1px solid rgba(47,62,42,0.06);
+  padding: 6px;
+  gap: 4px;
+}
+.tab {
+  flex: 1;
+  padding: 10px 4px;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  color: var(--ink-soft);
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.tab:active { background: #eef3e0; }
+.tab.active { background: #eef3e0; color: var(--accent-dark); font-weight: 600; }
+
+.panel {
+  position: absolute;
+  left: 0; right: 0; bottom: 52px; top: 60px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.22s ease;
+  z-index: 5;
+}
+@keyframes slideUp {
+  from { transform: translateY(12px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px 8px;
+}
+.panel-head h2 { margin: 0; font-size: 16px; }
+.close {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: none; background: #fff; font-size: 13px;
+  box-shadow: var(--shadow); cursor: pointer;
+}
+.panel-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 16px 16px;
+}
+
+.list { display: flex; flex-direction: column; gap: 10px; }
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-card);
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.item .icon { font-size: 28px; width: 36px; text-align: center; }
+.item .info { flex: 1; min-width: 0; }
+.item .name { font-weight: 600; font-size: 14px; }
+.item .desc { font-size: 12px; color: var(--ink-soft); margin-top: 2px; line-height: 1.5; }
+.item .tag {
+  display: inline-block;
+  font-size: 11px;
+  background: #eef3e0;
+  color: var(--accent-dark);
+  padding: 1px 6px;
+  border-radius: 6px;
+  margin-right: 4px;
+  margin-top: 4px;
+}
+.item button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  font-size: 13px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.item button:disabled { background: #cfd8c2; color: #fff; }
+.item button.secondary { background: #fff; color: var(--ink); border: 1px solid #dde1d4; }
+
+.postcard {
+  background: #fff8e7;
+  border: 1px dashed #d9c58a;
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.postcard .loc { font-weight: 600; font-size: 14px; color: var(--accent-dark); }
+.postcard .time { font-size: 11px; color: var(--ink-soft); float: right; }
+.postcard .msg { margin-top: 8px; font-size: 13px; line-height: 1.6; }
+.postcard .pic { font-size: 42px; text-align: center; margin-top: 6px; }
+
+.empty-hint {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 13px;
+  padding: 40px 20px;
+  line-height: 1.8;
+}
+
+.toast {
+  position: absolute;
+  bottom: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(47,62,42,0.88);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  z-index: 10;
+  animation: toastIn 0.2s ease;
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translate(-50%, 4px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.btn-row { display: flex; gap: 8px; margin-top: 10px; }
+.btn-row button { flex: 1; }
+.danger { background: #c9604b !important; }
+
+/* 图鉴：未解锁条目 */
+.item.locked { opacity: 0.55; }
+.item.locked .name, .item.locked .desc { color: var(--ink-soft); }
+
+/* 图鉴内部子 Tab */
+.tabs-inline {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+  background: #eef3e0;
+  padding: 4px;
+  border-radius: 12px;
+}
+.inline-tab {
+  flex: 1;
+  padding: 8px 6px;
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  color: var(--ink-soft);
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.inline-tab.active { background: #fff; color: var(--accent-dark); font-weight: 600; box-shadow: var(--shadow); }
+
+/* 场景里的"全部收取"按钮 */
+.scene .collect-btn {
+  margin-top: 12px;
+  padding: 8px 18px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: var(--shadow);
+}
+.scene .collect-btn:active { transform: scale(0.96); }
+
+/* 明信片带标签 */
+.postcard.return { background: #f0f7e6; border-color: #9bbf7a; }
+.postcard.start  { background: #eaf0f8; border-color: #8fa8c2; }
+
+/* 当前副本小标签 */
+.story-chip {
+  display: inline-block;
+  background: rgba(255,255,255,0.85);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  color: var(--accent-dark);
+  margin-top: 8px;
+  box-shadow: var(--shadow);
+}
+
+/* ------------------ SVG 青蛙 ------------------ */
+.frog-svg {
+  width: 160px;
+  height: 160px;
+  animation: bob 3.2s ease-in-out infinite;
+  filter: drop-shadow(0 8px 10px rgba(47, 62, 42, 0.12));
+}
+.scene-away .frog-svg { width: 120px; opacity: 0.9; }
+
+/* 背包（准备 / 出门状态） */
+.frog-backpack {
+  position: absolute;
+  right: -6px;
+  top: 40px;
+  font-size: 32px;
+  animation: jiggle 1.4s ease-in-out infinite;
+}
+@keyframes jiggle {
+  0%, 100% { transform: rotate(-6deg); }
+  50%      { transform: rotate(6deg);  }
+}
+
+/* 把 frog + 背包包起来方便定位 */
+.frog-wrap { position: relative; display: inline-block; }
+
+/* 外出场景：空蒲团 + 信件飘落 */
+.cushion-svg { width: 140px; animation: bob 4s ease-in-out infinite; }
+.letters {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.letters span {
+  position: absolute;
+  font-size: 28px;
+  animation: flutter 4s ease-in-out infinite;
+  opacity: 0.85;
+}
+.letters span:nth-child(1) { top: 10%;  left: 20%; animation-delay: 0s; }
+.letters span:nth-child(2) { top: 25%;  left: 70%; animation-delay: 0.8s; }
+.letters span:nth-child(3) { top: 60%;  left: 15%; animation-delay: 1.6s; }
+@keyframes flutter {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50%      { transform: translateY(-8px) rotate(8deg); }
+}
+
+/* ------------------ 访客小气泡 ------------------ */
+.visitor-layer {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 60px; /* 压在 tabs 上方 */
+  pointer-events: none;
+  z-index: 4;
+}
+.visitor-bubble {
+  pointer-events: auto;
+  position: absolute;
+  right: 16px;
+  bottom: 8px;
+  background: #fff;
+  border-radius: 20px;
+  padding: 10px 14px 10px 10px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  box-shadow: 0 6px 20px rgba(47,62,42,0.16);
+  animation: popIn 0.3s ease, bob 3s ease-in-out 0.3s infinite;
+  cursor: pointer;
+  max-width: 230px;
+}
+.visitor-bubble .v-icon {
+  font-size: 32px;
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  background: #eef3e0;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.visitor-bubble .v-text { font-size: 12px; color: var(--ink-soft); line-height: 1.4; }
+.visitor-bubble .v-text b { color: var(--ink); font-size: 13px; display: block; }
+@keyframes popIn {
+  from { transform: translateY(12px) scale(0.8); opacity: 0; }
+  to   { transform: translateY(0)    scale(1);   opacity: 1; }
+}
+
+/* 访客离开小倒计时 */
+.visitor-bubble .v-left {
+  font-size: 10px;
+  color: #b7937a;
+  margin-top: 3px;
+}
+
+/* 分享小条（日记顶部） */
+.share-bar {
+  background: #fff8e7;
+  border: 1px dashed #d9c58a;
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.share-bar button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 14px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  flex-shrink: 0;
+}
+
+/* =========================================================================
+   昼夜 / 季节 · 用 class 切换 CSS 变量
+   ========================================================================= */
+#app {
+  background: linear-gradient(180deg, var(--sky-top, #e7f2d8) 0%, var(--sky-bot, #f3f6ec) 60%);
+  transition: background 1.2s ease;
+}
+
+/* 时段 */
+#app.tod-morning { --sky-top: #fcd9c0; --sky-bot: #f9efd0; }
+#app.tod-day     { --sky-top: #dcecc2; --sky-bot: #f3f6ec; }
+#app.tod-dusk    { --sky-top: #f4a89b; --sky-bot: #f2ceaa; }
+#app.tod-night   { --sky-top: #2d3a5a; --sky-bot: #4b5a7a; color: #e0e6d8; }
+
+/* 夜晚把卡片压暗一点，但主面板保持白的 */
+#app.tod-night .topbar { background: rgba(30,40,60,0.6); border-bottom-color: rgba(255,255,255,0.05); }
+#app.tod-night .title, #app.tod-night .subtitle { color: #e8eadf; }
+#app.tod-night .countdown, #app.tod-night .story-chip { background: rgba(255,255,255,0.12); color: #e8eadf; }
+
+/* 时段指示小徽章（可选） */
+.tod-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  background: rgba(255,255,255,0.7);
+  border-radius: 12px;
+  color: var(--ink-soft);
+  margin-left: 6px;
+}
+#app.tod-night .tod-badge { background: rgba(255,255,255,0.15); color: #d8dccc; }
+
+/* 粒子层：花瓣 / 落叶 / 雪 / 萤火 */
+.particle-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+.particle-layer span {
+  position: absolute;
+  top: -20px;
+  animation: fall linear infinite;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.15));
+}
+@keyframes fall {
+  0%   { transform: translate(0, -20px) rotate(0deg); }
+  100% { transform: translate(-20px, 100vh) rotate(360deg); }
+}
+
+/* 夏天萤火独立动画：柔和飘浮 + 闪烁 */
+#app.season-summer .particle-layer span {
+  animation: firefly 6s ease-in-out infinite;
+  color: #fff2a8;
+  text-shadow: 0 0 8px rgba(255,242,168,0.8);
+}
+@keyframes firefly {
+  0%, 100% { transform: translate(0, 70vh) scale(0.6); opacity: 0.2; }
+  30%      { transform: translate(-20px, 40vh) scale(1); opacity: 0.9; }
+  60%      { transform: translate(20px, 20vh) scale(0.8); opacity: 0.7; }
+}
+
+/* 冬天雪花稍微飘一点横移 */
+#app.season-winter .particle-layer span {
+  animation: snowfall linear infinite;
+}
+@keyframes snowfall {
+  0%   { transform: translate(0, -20px) rotate(0deg); }
+  50%  { transform: translate(15px, 45vh) rotate(180deg); }
+  100% { transform: translate(-10px, 100vh) rotate(360deg); }
+}
+
+/* 家的背景：竹篱笆 + 家的小屋，压在 frog 身后 */
+.home-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.scene-home, .scene-away {
+  position: relative;
+  z-index: 2;
+}
+
+/* Mute 按钮 */
+.mute-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.7);
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  z-index: 6;
+  box-shadow: var(--shadow);
+}
+#app.tod-night .mute-btn { background: rgba(255,255,255,0.2); color: #fff; }

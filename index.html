@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#7cae5f" />
+
+  <title>旅行青蛙 · 呱呱的明信片</title>
+  <meta name="description" content="给一只爱旅行的小青蛙备便当、收明信片、集朋友。" />
+
+  <!-- 分享到微信 / 朋友圈时的预览（og/twitter 双份） -->
+  <meta property="og:title" content="旅行青蛙 · 呱呱的明信片" />
+  <meta property="og:description" content="给一只爱旅行的小青蛙备便当、收明信片、集朋友。" />
+  <meta property="og:image" content="icon.svg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="旅行青蛙 · 呱呱的明信片" />
+  <meta name="twitter:description" content="给一只爱旅行的小青蛙备便当、收明信片、集朋友。" />
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="title">🐸 旅行青蛙</div>
+      <div class="stats">
+        <span class="stat" title="三叶草">🍀 <b id="clovers">0</b></span>
+      </div>
+    </header>
+
+    <main id="scene" class="scene">
+      <!-- 由 JS 渲染：家场景 / 外出场景 -->
+    </main>
+
+    <div id="visitor-layer" class="visitor-layer"></div>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <section id="panel" class="panel" hidden>
+      <div class="panel-head">
+        <h2 id="panel-title"></h2>
+        <button class="close" id="panel-close" aria-label="关闭">✕</button>
+      </div>
+      <div id="panel-body" class="panel-body"></div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab" data-panel="shop">🏪 商店</button>
+      <button class="tab" data-panel="pack">🎒 行囊</button>
+      <button class="tab" data-panel="postcards">📮 日记</button>
+      <button class="tab" data-panel="codex">📚 图鉴</button>
+      <button class="tab" data-panel="settings">⚙️</button>
+    </nav>
+  </div>
+
+  <script src="stories.js"></script>
+  <script src="data.js"></script>
+  <script src="sounds.js"></script>
+  <script src="ambient.js"></script>
+  <script src="wechat-share.js"></script>
+  <script src="game.js"></script>
+  <script>
+    // 注册 Service Worker（仅 https / localhost 生效，微信内置浏览器兼容）
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

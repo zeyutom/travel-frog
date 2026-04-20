@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- 背景圆（做成 maskable，外留边距） -->
+  <rect width="512" height="512" fill="#e7f2d8"/>
+  <circle cx="256" cy="256" r="200" fill="#7cae5f"/>
+
+  <!-- 眼球凸起 -->
+  <ellipse cx="186" cy="200" rx="56" ry="62" fill="#a8c98a"/>
+  <ellipse cx="326" cy="200" rx="56" ry="62" fill="#a8c98a"/>
+
+  <!-- 眼白 + 瞳仁 -->
+  <circle cx="186" cy="200" r="32" fill="#ffffff"/>
+  <circle cx="326" cy="200" r="32" fill="#ffffff"/>
+  <circle cx="186" cy="212" r="14" fill="#1a2618"/>
+  <circle cx="326" cy="212" r="14" fill="#1a2618"/>
+  <circle cx="194" cy="204" r="5" fill="#ffffff"/>
+  <circle cx="334" cy="204" r="5" fill="#ffffff"/>
+
+  <!-- 微笑 -->
+  <path d="M 200 310 Q 256 352 312 310" stroke="#1a2618" stroke-width="10" fill="none" stroke-linecap="round"/>
+
+  <!-- 腮红 -->
+  <circle cx="140" cy="290" r="16" fill="#e68994" opacity="0.45"/>
+  <circle cx="372" cy="290" r="16" fill="#e68994" opacity="0.45"/>
+</svg>
